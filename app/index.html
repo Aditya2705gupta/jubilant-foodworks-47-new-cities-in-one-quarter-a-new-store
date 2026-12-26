@@ -1,24 +1,244 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>47 new cities in one quarter: a new-store ramp scorecard for Domino's India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";</script>
   <style>
-    :root { --page: #f0f2f5; --panel: #fff; --text: #1c1e21; --text-2: #65676b; --line: #e4e6eb; --blue: #0866ff; }
+    /* Hub design master (templates/design/tokens.css); accent set to Domino's blue. */
+    :root {
+      --font: "Open Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --bg: #f1f4f7; --surface: #fff; --surface-2: #e9eef2; --line: rgba(5, 54, 89, .1); --line-strong: #ccd3db;
+      --text: #0a1317; --text-2: #445564; --text-3: #5f6f7d;
+      --accent: #006491; --accent-ink: #fff; --accent-soft: #e1eff6;
+      --pos: #0d7a24; --pos-soft: #dff2e3; --warn: #753f07; --warn-soft: #fbf0d0; --neg: #b3112e; --neg-soft: #fbe5e8;
+      --info: #0b5cad; --info-soft: #e3eefb;
+      --today: #a4b0bc; --gain: #0d8626; --track: #e1e6eb; --focus: #0064e0;
+      --stage: #0a1317; --on-stage: #fff; --on-stage-2: rgba(255, 255, 255, .64); --stage-line: rgba(255, 255, 255, .14); --stage-accent: #6cc4ee;
+      --ibar: #1d2730; --on-ibar: #fff;
+      --shadow-low: 0 1px 1px rgba(0, 0, 0, .1), 0 2px 8px rgba(0, 0, 0, .1);
+      --shadow-med: 0 1px 2px rgba(0, 0, 0, .1), 0 2px 12px rgba(0, 0, 0, .1);
+      --shadow-device: 0 12px 24px rgba(0, 0, 0, .2), 0 40px 80px rgba(0, 0, 0, .35);
+      --r-inner: 8px; --r-el: 12px; --r-con: 16px;
+      --panel: var(--surface);
+      /* Domino's app look inside the phone: always light */
+      --d-blue: #006491; --d-red: #e31837; --d-ink: #1b1b1b; --d-muted: #5c6670; --d-line: #e6e9ec; --d-bg: #f4f6f8;
+    }
+    [data-theme="dark"] {
+      --bg: #111112; --surface: #1f1f22; --surface-2: #28292c; --line: rgba(242, 244, 246, .1); --line-strong: #494d53;
+      --text: #dfe2e5; --text-2: #b0b5bb; --text-3: #8f959d;
+      --accent: #3a9fd0; --accent-ink: #06141c; --accent-soft: #15303d;
+      --pos: #5cc08f; --pos-soft: #16291e; --warn: #f2c00b; --warn-soft: #2e2711; --neg: #ff8a93; --neg-soft: #3a1d20;
+      --info: #7fb6f5; --info-soft: #182638;
+      --today: #6f747c; --gain: #3fae6a; --track: #2c2e33; --focus: #3e9efb;
+      --stage: #000; --ibar: #000;
+      --shadow-low: 0 1px 1px rgba(0, 0, 0, .2), 0 2px 8px rgba(0, 0, 0, .2);
+      --shadow-med: 0 1px 2px rgba(0, 0, 0, .2), 0 2px 12px rgba(0, 0, 0, .2);
+    }
     * { box-sizing: border-box; }
-    body { font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--text); background: var(--page); }
-    header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    header { display: flex; align-items: center; gap: 12px; padding-top: 24px; }
-    h1 { font-size: 22px; margin: 0; flex: 1; }
-    .panel { background: var(--panel); border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.12); padding: 20px; margin: 16px 0; }
-    .btn { border: 0; border-radius: 6px; padding: 8px 12px; font: 600 14px system-ui, sans-serif; background: var(--line); cursor: pointer; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    footer { color: var(--text-2); font-size: 13px; padding-bottom: 32px; }
-    dialog { border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-sizing: border-box; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 14px/20px var(--font); }
+    button, select, input { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .num, td.n, th.n { font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+    a { color: var(--accent); }
+
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+    .mark { width: 24px; height: 24px; border-radius: 6px; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; }
+    .mark svg { width: 15px; height: 15px; }
+    .topbar h1 { font-size: 17px; line-height: 24px; font-weight: 600; margin: 0; }
+    .topbar .sub { color: var(--text-2); font-size: 12px; padding-left: 12px; border-left: 1px solid var(--line-strong); }
+    .topbar .actions { margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn { border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--r-inner); height: 36px; padding: 0 16px; cursor: pointer; font-size: 14px; font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+    .btn:hover { background: var(--surface-2); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+    .btn-accent:hover { background: var(--accent); filter: brightness(1.06); }
+    .switch { position: relative; width: 32px; height: 18px; border-radius: 9px; border: 0; padding: 0; background: var(--line-strong); cursor: pointer; flex: none; }
+    .switch .knob { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: transform .175s cubic-bezier(.24, 1, .4, 1); }
+    .switch[aria-checked="true"] { background: var(--accent); }
+    .switch[aria-checked="true"] .knob { transform: translateX(14px); }
+    .theme { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--text-2); }
+
+    .stage { background: var(--stage); color: var(--on-stage); }
+    .stage .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 4px 12px; border: 1px solid var(--stage-line); border-radius: 99px; font-size: 12px; color: var(--on-stage-2); }
+    .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--stage-accent); }
+    .headline { font-size: 42px; line-height: 52px; font-weight: 400; letter-spacing: -.02em; margin: 0 0 24px; max-width: 560px; }
+    .stat { display: flex; align-items: center; gap: 14px; margin: 0; }
+    .stat b { font-size: 42px; line-height: 52px; font-weight: 400; letter-spacing: -.02em; color: var(--stage-accent); font-variant-numeric: tabular-nums; flex: none; min-width: 3.6ch; }
+    .stat span { font-size: 14px; color: var(--on-stage); font-weight: 500; }
+    .stat small { display: block; font-size: 12px; color: var(--on-stage-2); font-weight: 400; min-height: 16px; }
+
+    .story { background: var(--surface); color: var(--text); border-radius: var(--r-con); box-shadow: var(--shadow-med); padding: 20px 24px; display: grid; gap: 16px; }
+    .flow-row { display: grid; grid-template-columns: 56px 1fr; gap: 8px; align-items: start; }
+    .flow-row + .flow-row { border-top: 1px solid var(--line); padding-top: 16px; }
+    .flow-label { font-size: 12px; font-weight: 600; color: var(--text-2); padding-top: 4px; }
+    .flow-label.fix { color: var(--pos); }
+    .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: 12px; }
+    .flow li { position: relative; padding: 30px 12px 0 0; font-size: 12px; line-height: 16px; font-weight: 500; flex: 1 1 0; min-width: 88px; max-width: 150px; }
+    .flow li::before { content: ""; position: absolute; top: 0; left: 0; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); z-index: 1; }
+    .flow li::after { content: ""; position: absolute; top: 11px; left: 30px; right: 6px; height: 2px; border-radius: 1px; background: var(--line-strong); }
+    .flow li:last-child::after { display: none; }
+    .flow li.bad { color: var(--neg); } .flow li.bad::before { border-color: var(--neg); background: var(--neg-soft); }
+    .flow li.bad::after { background: var(--neg); opacity: .5; }
+    .flow li.new { font-weight: 600; } .flow li.new::before { background: var(--text); border-color: var(--text); }
+    .flow li.good { color: var(--pos); font-weight: 600; } .flow li.good::before { background: var(--pos); border-color: var(--pos); }
+    .flow-note { margin: 0 0 0 64px; font-size: 12px; color: var(--text-2); }
+
+    .switchbar { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 32px 0 24px; }
+    .viewswitch { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; }
+    .viewswitch .side { color: var(--text-2); cursor: pointer; }
+    .viewswitch .side.on { color: var(--text); font-weight: 600; }
+    .live { margin: 0; font-size: 13px; color: var(--text-2); display: flex; align-items: center; gap: 8px; }
+    .live b { color: var(--text); font-weight: 500; }
+    .live .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gain); }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: var(--surface-2); color: var(--text-2); margin-bottom: 12px; }
+
+    /* Customer view: the Domino's app on a phone, and the controls beside it */
+    .cust { display: grid; grid-template-columns: 376px minmax(0, 1fr); gap: 40px; align-items: start; padding-bottom: 56px; }
+    .phone { width: min(376px, 100%); border: 8px solid #101418; border-radius: 40px; background: #101418; box-shadow: var(--shadow-device); }
+    .screen { height: 720px; border-radius: 32px; overflow: hidden; background: var(--d-bg); color: var(--d-ink); display: flex; flex-direction: column; font-family: var(--font); }
+    .statusbar { display: flex; justify-content: space-between; padding: 10px 22px 6px; font-size: 12px; font-weight: 600; background: var(--d-blue); color: #fff; }
+    .appbar { background: var(--d-blue); color: #fff; padding: 6px 16px 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+    .brand i { width: 22px; height: 22px; border-radius: 5px; background: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; }
+    .brand i::before, .brand i::after { content: ""; border-radius: 50%; }
+    .brand i::before { background: var(--d-blue); } .brand i::after { background: var(--d-red); }
+    .loc { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-top: 8px; opacity: .92; }
+    .loc svg { width: 14px; height: 14px; }
+    .pbody { flex: 1; overflow-y: auto; padding: 12px; display: grid; gap: 10px; align-content: start; }
+    .pcard { background: #fff; border: 1px solid var(--d-line); border-radius: 12px; padding: 14px; }
+    .pcard h4 { margin: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--d-muted); }
+    .eta { margin: 2px 0 0; font-size: 34px; line-height: 40px; font-weight: 700; color: var(--d-ink); font-variant-numeric: tabular-nums; }
+    .eta small { font-size: 15px; font-weight: 600; }
+    .eta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .chip { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
+    .chip.ok { background: #dff2e3; color: #0d6b20; } .chip.late { background: #fbf0d0; color: #6b3a06; }
+    .steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; font-size: 10px; line-height: 13px; color: var(--d-muted); }
+    .steps li { border-top: 4px solid var(--d-line); padding-top: 6px; }
+    .steps li.done { border-color: var(--d-blue); color: var(--d-ink); font-weight: 600; }
+    .bar { position: relative; height: 8px; border-radius: 4px; background: var(--d-line); margin: 10px 0 4px; }
+    .bar span { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--d-blue); }
+    .bar span.late { background: #c77700; }
+    .bar em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--d-ink); }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 11px; color: var(--d-muted); }
+    .srow { display: flex; gap: 10px; align-items: center; }
+    .srow svg { width: 20px; height: 20px; color: var(--d-blue); flex: none; }
+    .srow p { margin: 0; font-size: 13px; } .srow p b { display: block; font-size: 14px; }
+    .pbtn { display: block; width: 100%; height: 40px; border: 0; border-radius: 8px; background: var(--d-red); color: #fff; font-weight: 700; margin-top: 10px; cursor: default; }
+    .reward { font-size: 12px; color: var(--d-muted); margin: 0; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--d-line); background: #fff; padding: 8px 0 14px; }
+    .tabs span { display: grid; justify-items: center; gap: 2px; font-size: 10px; color: var(--d-muted); }
+    .tabs span.on { color: var(--d-blue); font-weight: 600; }
+    .tabs svg { width: 20px; height: 20px; }
+
+    .side-col { display: grid; gap: 16px; max-width: 560px; }
+    .howto { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-el); padding: 14px 16px; }
+    .howto h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+    .howto p { margin: 0; color: var(--text-2); }
+    .picker { display: grid; gap: 8px; }
+    .picker h3 { margin: 0; font-size: 14px; font-weight: 600; }
+    .opt { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center; text-align: left; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-el); padding: 10px 14px; cursor: pointer; }
+    .opt:hover { background: var(--surface-2); }
+    .opt[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .opt .ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--text-2); }
+    .opt .ic svg { width: 18px; height: 18px; }
+    .opt b { display: block; font-weight: 600; }
+    .opt small { color: var(--text-2); font-size: 12px; }
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .fact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-el); padding: 10px 12px; }
+    .fact b { display: block; font-size: 20px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .fact span { font-size: 12px; color: var(--text-2); }
+    .quote { margin: 0; padding: 12px 16px; border-left: 3px solid var(--line-strong); color: var(--text-2); }
+    .quote p { margin: 0 0 4px; color: var(--text); font-size: 15px; }
+    .quote a { font-size: 12px; color: var(--text-2); }
+    .note { margin: 0; font-size: 12px; color: var(--text-3); }
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse { animation: pulse 1.8s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(0, 100, 145, .45); } 50% { box-shadow: 0 0 0 6px rgba(0, 100, 145, 0); } }
+    }
+
+    /* Team view: neutral console with dark internal title bars */
+    .console { display: grid; gap: 16px; padding-bottom: 56px; }
+    .ibar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--ibar); color: var(--on-ibar); border-radius: var(--r-el); padding: 10px 16px; font-size: 13px; }
+    .ibar b { font-weight: 600; }
+    .ibar .int { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: rgba(255, 255, 255, .16); }
+    .ibar .upd { margin-left: auto; color: rgba(255, 255, 255, .72); }
+    .filters { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-el); padding: 14px 16px; }
+    .field { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+    .field select { height: 36px; border: 1px solid var(--line-strong); border-radius: var(--r-inner); background: var(--surface); padding: 0 10px; min-width: 140px; }
+    .field input[type=range] { width: 170px; accent-color: var(--accent); height: 36px; }
+    .field output { color: var(--text); font-weight: 600; }
+    .synth { margin: 0; font-size: 12px; color: var(--text-2); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-el); padding: 14px 16px; }
+    .kpi span { font-size: 12px; color: var(--text-2); font-weight: 600; }
+    .kpi b { display: block; font-size: 29px; line-height: 36px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 2px 0; }
+    .kpi small { font-size: 12px; color: var(--text-2); }
+    .kpi.attn { border-color: var(--warn); box-shadow: inset 3px 0 0 var(--warn); }
+    .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-el); overflow: hidden; min-width: 0; }
+    .ptitle { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--ibar); color: var(--on-ibar); padding: 8px 14px; font-size: 13px; font-weight: 600; }
+    .ptitle small { font-weight: 400; color: rgba(255, 255, 255, .72); }
+    .pin { padding: 14px; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin-top: 6px; }
+    .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+    svg.chart { width: 100%; height: auto; display: block; }
+    svg.chart text { fill: var(--text-2); font-size: 11px; font-family: var(--font); }
+    .tablewrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text-2); padding: 8px 10px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th.n, td.n { text-align: right; }
+    .meter { display: inline-block; width: 64px; height: 6px; border-radius: 3px; background: var(--track); vertical-align: middle; margin-right: 8px; overflow: hidden; }
+    .meter span { display: block; height: 100%; background: var(--accent); }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .badge.info { background: var(--info-soft); color: var(--info); }
+    .badge.muted { background: var(--surface-2); color: var(--text-2); }
+    .sum { margin: 0 0 10px; color: var(--text-2); }
+    .sum b { color: var(--text); }
+    .verify ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .verify li { display: grid; gap: 2px; }
+    .verify li span { font-weight: 600; }
+    .verify a { font-size: 13px; overflow-wrap: anywhere; }
+    .empty { color: var(--text-2); padding: 12px 0; margin: 0; }
+
+    dialog { border: 0; border-radius: var(--r-con); padding: 24px; width: min(460px, calc(100vw - 32px)); max-width: none; background: var(--surface); color: var(--text); box-shadow: 0 2px 2px rgba(0, 0, 0, .1), 0 8px 24px rgba(0, 0, 0, .1); }
+    dialog::backdrop { background: rgba(0, 0, 0, .4); }
     dialog dt { font-weight: 600; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    @media (max-width: 1100px) {
+      .stage .wrap { grid-template-columns: 1fr; gap: 32px; }
+      .grid2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .cust { grid-template-columns: 1fr; justify-items: center; }
+      .side-col { width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 16px; }
+      .topbar .sub { display: none; }
+      .stage .wrap { padding-top: 32px; padding-bottom: 32px; }
+      .headline { font-size: 29px; line-height: 36px; }
+      .stat b { font-size: 35px; line-height: 44px; }
+      .story { padding: 16px; }
+      .flow-row { grid-template-columns: 1fr; }
+      .flow-note { margin-left: 0; }
+      .flow li { min-width: 72px; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .field select, .field input[type=range] { min-width: 0; width: 100%; }
+      .field { flex: 1 1 140px; }
+      .screen { height: 680px; }
+    }
   </style>
   <script>
     // Live site only (*.vercel.app): the data comes from /api/data and usage goes to PostHog. Locally and in
@@ -43,21 +263,187 @@
   </script>
 </head>
 <body>
-  <header>
-    <h1>47 new cities in one quarter: a new-store ramp scorecard for Domino's India</h1>
-    <button class="btn" id="about">About</button>
-    <button class="btn btn-blue" id="g-start">Guide me</button>
+  <header class="topbar">
+    <div class="wrap">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+      <h1>New-store ramp scorecard</h1>
+      <span class="sub">Domino's India, an independent project on public data</span>
+      <div class="actions">
+        <span class="theme" id="theme-label">Dark theme <button class="switch" role="switch" id="theme" aria-checked="false" aria-labelledby="theme-label"><span class="knob"></span></button></span>
+        <button class="btn" id="about">About</button>
+        <button class="btn btn-accent" id="g-start">Guide me</button>
+      </div>
+    </div>
   </header>
-  <main>
-    <section class="panel" id="app">
-      <!-- The prototype: one screen, real inputs that recompute results from the data in this folder. -->
+
+  <section class="stage">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Domino's India network planning</p>
+        <h2 class="headline">47 new cities in one quarter. Which new stores need help first?</h2>
+        <p class="stat"><b id="stat-new">–</b><span>of new-city stores reach normal sales by month six<small id="stat-sub">&nbsp;</small></span></p>
+      </div>
+      <div class="story" aria-label="Problem and fix">
+        <div class="flow-row">
+          <span class="flow-label">Today</span>
+          <ol class="flow">
+            <li>Store opens in a new town</li>
+            <li>Judged inside network LFL and store count</li>
+            <li class="bad">A slow store hides in the average</li>
+            <li class="bad">Late first orders, customers don't return</li>
+          </ol>
+        </div>
+        <div class="flow-row">
+          <span class="flow-label fix">Fix</span>
+          <ol class="flow">
+            <li>Store opens in a new town</li>
+            <li class="new">Monthly sales against its tier's ramp curve</li>
+            <li class="new">Flag at month six: fix operations or review the site</li>
+            <li class="good">Next quarter's sites learn from it</li>
+          </ol>
+        </div>
+        <p class="flow-note">Ramped means sales at 80% of the tier's mature-store benchmark.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="switchbar">
+      <p class="live"><span class="dot" aria-hidden="true"></span><b>Live prototype</b> on synthetic store data</p>
+      <div class="viewswitch">
+        <span class="side on" id="side-c">Customer view</span>
+        <button class="switch" role="switch" id="viewtoggle" aria-checked="false" aria-label="Show the Domino's team view"><span class="knob"></span></button>
+        <span class="side" id="side-t">Domino's team view</span>
+      </div>
+    </div>
+
+    <section id="customer" aria-label="Customer view">
+      <span class="tag">Customer view: a first order in a new town</span>
+      <div class="cust">
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>5G</span></div>
+            <div class="appbar">
+              <span class="brand"><i aria-hidden="true"></i>Domino's</span>
+              <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Delivering to <b id="p-town">New town</b></div>
+            </div>
+            <div class="pbody">
+              <div class="pcard">
+                <h4>Your first order</h4>
+                <div class="eta-row"><p class="eta"><span id="p-eta">27</span> <small>min</small></p><span class="chip ok" id="p-chip">On time</span></div>
+                <ol class="steps">
+                  <li class="done">Order placed</li><li class="done">Baking</li><li class="done">Out for delivery</li><li>Delivered</li>
+                </ol>
+                <div class="bar" aria-hidden="true"><span id="p-bar" style="width:45%"></span><em style="left:33.3%"></em></div>
+                <div class="bar-legend"><span>Order placed</span><span>20-minute promise</span><span>60 min</span></div>
+              </div>
+              <div class="pcard">
+                <div class="srow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                  <p><b id="p-store">Domino's New town</b><span id="p-opened">Opened</span></p></div>
+              </div>
+              <div class="pcard">
+                <div class="srow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17"/><circle cx="16" cy="5" r="1" fill="currentColor"/><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/></svg>
+                  <p><b id="p-rider">Your rider is on the way</b><span id="p-rider-sub">Track live on the map</span></p></div>
+                <button class="pbtn" tabindex="-1" aria-hidden="true">Order again</button>
+              </div>
+              <div class="pcard"><p class="reward">Cheesy Rewards: 100 points on every app order of Rs 350 or more. 600 points get a free medium pizza.</p></div>
+            </div>
+            <nav class="tabs" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>Menu</span>
+              <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Orders</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/></svg>Rewards</span>
+            </nav>
+          </div>
+        </div>
+
+        <div class="side-col">
+          <div class="howto" aria-live="polite"><h3>How to try it</h3><p id="howto-c">Tap "Fast ramp" below.</p></div>
+          <div class="picker" role="radiogroup" aria-labelledby="picker-title">
+            <h3 id="picker-title">Pick a new-city store</h3>
+            <button class="opt" id="opt-fast" role="radio" aria-checked="false" data-k="fast"></button>
+            <button class="opt" id="opt-late" role="radio" aria-checked="false" data-k="late"></button>
+            <button class="opt" id="opt-weak" role="radio" aria-checked="false" data-k="weak"></button>
+          </div>
+          <div class="facts" aria-label="This store in numbers">
+            <div class="fact"><b id="f-m6">–</b><span>Sales at month 6, % of benchmark</span></div>
+            <div class="fact"><b id="f-repeat">–</b><span>First-time customers who ordered again in 30 days</span></div>
+            <div class="fact"><b id="f-ramp">–</b><span>Month it ramped</span></div>
+          </div>
+          <figure class="quote">
+            <p>"Order delayed by 1 hr. Pizza is cold."</p>
+            <a href="https://www.zomato.com/review/bEKDnbb" target="_blank" rel="noopener">Zomato review, Bengaluru, Dec 2026</a>
+          </figure>
+          <p class="note">Store, delivery times and repeat rates are synthetic. The 20-minute promise applies in dense zones.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" aria-label="Domino's team view" hidden>
+      <span class="tag">Domino's team view: network planning</span>
+      <div class="console">
+        <div class="ibar"><span class="int">Internal</span><b>New-store ramp scorecard</b><span class="upd">Data last updated <b id="updated">–</b></span></div>
+        <div class="howto" aria-live="polite"><h3>How to try it</h3><p id="howto-t">Change the opening quarter.</p></div>
+        <div class="filters">
+          <label class="field">Opening quarter<select id="f-quarter"></select></label>
+          <label class="field">City<select id="f-city"><option value="all">All cities</option><option value="1">New cities</option><option value="0">Existing cities</option></select></label>
+          <label class="field">City tier<select id="f-tier"><option value="all">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select></label>
+          <label class="field">Ramp line <output id="o-threshold">80%</output><input type="range" id="f-threshold" min="60" max="100" step="5" value="80"></label>
+          <label class="field">Delivery radius <output id="o-radius">3 km</output><input type="range" id="f-radius" min="1" max="5" step="0.5" value="3"></label>
+        </div>
+        <p class="synth" id="synth">Synthetic stores, one per public net store addition from Q2 FY25 to Q2 FY27. Ramp, distance and delivery figures are assumptions.</p>
+        <div class="kpis">
+          <div class="kpi"><span>Stores opened</span><b id="k-stores">–</b><small id="k-stores-sub">&nbsp;</small></div>
+          <div class="kpi" id="k-ramp-box"><span>Ramped by month 6</span><b id="k-ramp">–</b><small id="k-ramp-sub">&nbsp;</small></div>
+          <div class="kpi"><span>Median months to ramp</span><b id="k-months">–</b><small id="k-months-sub">&nbsp;</small></div>
+          <div class="kpi" id="k-lfl-box"><span id="k-lfl-label">Neighbour LFL within 3 km</span><b id="k-lfl">–</b><small id="k-lfl-sub">&nbsp;</small></div>
+          <div class="kpi"><span>Delivery share of sales</span><b id="k-del">–</b><small id="k-del-sub">&nbsp;</small></div>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <div class="ptitle">Ramp curve by city tier<small>median sales, % of tier benchmark</small></div>
+            <div class="pin"><svg class="chart" id="curve" viewBox="0 0 560 250" role="img" aria-label="Median ramp curve by city tier"></svg>
+              <div class="legend"><span><i style="background:var(--text)"></i>Tier 1</span><span><i style="background:var(--text-3)"></i>Tier 2</span><span><i style="background:var(--accent)"></i>Tier 3</span><span><i style="background:var(--warn)"></i>Ramp line</span></div></div>
+          </div>
+          <div class="panel">
+            <div class="ptitle">Openings by quarter<small>stores open 6+ months count toward month 6</small></div>
+            <div class="pin tablewrap"><table id="cohorts"><thead><tr><th>Quarter</th><th class="n">Opened</th><th class="n">New city</th><th>Ramped by month 6</th><th class="n">Median months</th></tr></thead><tbody></tbody></table></div>
+          </div>
+        </div>
+        <div class="panel" id="support">
+          <div class="ptitle">Support first: stores below the ramp line after 6+ months<small>largest monthly sales gap first</small></div>
+          <div class="pin">
+            <p class="sum" id="support-sum">&nbsp;</p>
+            <div class="tablewrap"><table><thead><tr><th class="n">#</th><th>Store</th><th>Opened</th><th class="n">Tier</th><th class="n">Months</th><th>Sales now</th><th class="n">Gap a month</th><th class="n">Delivery time</th><th>Ramp shape</th><th>Next step</th></tr></thead><tbody id="support-rows"></tbody></table></div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <div class="ptitle">Domino's India openings per quarter<small>public: JFL decks and letters, MRO tracker</small></div>
+            <div class="pin"><svg class="chart" id="network" viewBox="0 0 560 220" role="img" aria-label="Net store additions and new cities per quarter"></svg>
+              <div class="legend"><span><i style="background:var(--line-strong)"></i>Net store additions</span><span><i style="background:var(--accent)"></i>New cities entered</span></div></div>
+          </div>
+          <div class="panel verify">
+            <div class="ptitle">Check the numbers<small>SQL lines and CSV files on GitHub</small></div>
+            <div class="pin"><ul id="verify">
+              <li><span>Openings and new cities per quarter</span><a href="sql/queries.sql#L6-L36"></a><a href="data/live/dominos_india_kpis.csv"></a><a href="data/reported_kpis.csv"></a></li>
+              <li><span>Ramped by month 6, months to ramp</span><a href="sql/queries.sql#L62-L98"></a><a href="data/store_months.csv"></a></li>
+              <li><span>Ramp curve by tier</span><a href="sql/queries.sql#L50-L60"></a><a href="data/store_months.csv"></a></li>
+              <li><span>Neighbour LFL by distance</span><a href="sql/queries.sql#L121-L132"></a><a href="data/stores.csv"></a></li>
+              <li><span>Delivery share against the network</span><a href="sql/queries.sql#L100-L119"></a><a href="data/store_months.csv"></a></li>
+              <li><span>Support-first list and ramp shape</span><a href="sql/queries.sql#L134-L156"></a><a href="data/store_segments.csv"></a></li>
+              <li><span>The store rows this page reads</span><a href="sql/queries.sql#L158-L171"></a><a href="data/stores.csv"></a></li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <dialog id="intro" aria-labelledby="intro-title">
-    <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">47 new cities in one quarter: a new-store ramp scorecard for Domino's India</h2>
+    <h2 id="intro-title" style="margin:0 0 4px;font-size:20px;font-weight:600">47 new cities in one quarter: a new-store ramp scorecard for Domino's India</h2>
     <dl id="intro-body"></dl>
-    <form method="dialog" style="margin-top:16px"><button class="btn btn-blue">Try it</button></form>
+    <form method="dialog" style="margin-top:16px"><button class="btn btn-accent">Try it</button></form>
   </dialog>
   <script>
     // Intro dialog from project.json (copied next to this page by check.sh); shown once per browser.
@@ -69,15 +455,248 @@
       if (!localStorage.getItem("introSeen")) { intro.showModal(); localStorage.setItem("introSeen", "1"); }
     }).catch(() => {});
     document.getElementById("about").onclick = () => intro.showModal();
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const REPO = "https://github.com/Aditya2705gupta/jubilant-foodworks-47-new-cities-in-one-quarter-a-new-store/blob/main/";
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const monthName = (ym) => `${MONTHS[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
+    const qName = (q) => `${q.slice(0, 2)} ${q.slice(2)}`;
+    const pct = (v, d = 0) => (v == null || isNaN(v) ? "–" : `${v.toFixed(d)}%`);
+    const signed = (v) => (v == null || isNaN(v) ? "–" : `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`);
+    const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+    const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+    const lakh = (rs) => `Rs ${(rs / 1e5).toFixed(1)} lakh`;
 
+    let stores = [], network = [], netDelivery = null;
+    const state = { view: "customer", pick: "fast", picked: new Set(), quarter: "all", city: "all", tier: "all", thr: 80, radius: 3 };
+
+    // Months to ramp: first month with sales at or above the ramp line (same rule as sql/queries.sql).
+    const rampMonth = (s, thr) => { const i = s.r.findIndex((x) => x >= thr / 100); return i < 0 ? null : i + 1; };
+    const nextStep = (shape) => (shape === "Rising" ? "Fix operations" : shape === "Flat" ? "Review the site" : "Watch");
+
+    function filtered() {
+      return stores.filter((s) => (state.quarter === "all" || s.open_quarter === state.quarter)
+        && (state.city === "all" || String(s.new_city) === state.city)
+        && (state.tier === "all" || String(s.city_tier) === state.tier));
+    }
+
+    function picks() {
+      const six = stores.filter((s) => s.months_open >= 6 && s.new_city === 1);
+      const by = (f, k) => six.filter(f).sort(k)[0];
+      return {
+        fast: by((s) => rampMonth(s, 80) && rampMonth(s, 80) <= 3, (a, b) => a.delivery_min_first3 - b.delivery_min_first3),
+        late: by((s) => !rampMonth(s, 80) && s.ramp_shape === "Rising", (a, b) => b.delivery_min_first3 - a.delivery_min_first3),
+        weak: by((s) => !rampMonth(s, 80) && s.ramp_shape === "Flat", (a, b) => a.r[a.r.length - 1] - b.r[b.r.length - 1]),
+      };
+    }
+    const LABELS = { fast: ["Fast ramp", '<path d="M20 6 9 17l-5-5"/>'], late: ["Slow, late deliveries", '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'],
+      weak: ["Slow, deliveries on time", '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>'] };
+
+    function renderCustomer() {
+      const p = picks();
+      for (const k of ["fast", "late", "weak"]) {
+        const s = p[k], b = $(`opt-${k}`);
+        b.setAttribute("aria-checked", String(state.pick === k));
+        b.innerHTML = `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LABELS[k][1]}</svg></span>
+          <span><b>${LABELS[k][0]}</b><small>${s.town}, tier ${s.city_tier}, opened ${monthName(s.open_month)}</small></span><small>${s.delivery_min_first3} min</small>`;
+      }
+      const s = p[state.pick], mins = s.delivery_min_first3, late = mins > 30, rm = rampMonth(s, 80);
+      $("p-town").textContent = s.town;
+      $("p-eta").textContent = mins;
+      $("p-chip").textContent = late ? "Running late" : "On time";
+      $("p-chip").className = `chip ${late ? "late" : "ok"}`;
+      $("p-bar").style.width = `${Math.min(100, (100 * mins) / 60)}%`;
+      $("p-bar").className = late ? "late" : "";
+      $("p-store").textContent = `Domino's ${s.town}`;
+      $("p-opened").textContent = `Opened ${monthName(s.open_month)}. Typical delivery in its first three months: ${mins} min`;
+      $("p-rider").textContent = late ? "Your rider is running late" : "Your rider is on the way";
+      $("p-rider-sub").textContent = late ? "Sorry, the store is busier than usual" : "Track live on the map";
+      $("f-m6").textContent = pct(100 * mean(s.r.slice(4, 6)));
+      $("f-repeat").textContent = pct(s.repeat_30d_pct);
+      $("f-ramp").textContent = rm ? `Month ${rm}` : "Not yet";
+    }
+
+    function renderTeam() {
+      const set = filtered(), thr = state.thr, R = state.radius;
+      $("o-threshold").textContent = `${thr}%`;
+      $("o-radius").textContent = `${R} km`;
+      const six = set.filter((s) => s.months_open >= 6);
+      const ramped6 = six.filter((s) => { const m = rampMonth(s, thr); return m && m <= 6; });
+      const months = set.map((s) => rampMonth(s, thr)).filter(Boolean);
+      $("k-stores").textContent = set.length;
+      $("k-stores-sub").textContent = `${set.filter((s) => s.new_city).length} in new cities`;
+      const share = six.length ? (100 * ramped6.length) / six.length : null;
+      $("k-ramp").textContent = pct(share);
+      $("k-ramp-sub").textContent = `${ramped6.length} of ${six.length} stores open 6+ months`;
+      $("k-ramp-box").classList.toggle("attn", share != null && share < 60);
+      $("k-months").textContent = months.length ? median(months).toFixed(1).replace(/\.0$/, "") : "–";
+      $("k-months-sub").textContent = `${months.length} stores that ramped`;
+      const nb = set.filter((s) => s.neighbour_lfl_pct != null);
+      const inside = nb.filter((s) => s.nearest_store_km <= R), outside = nb.filter((s) => s.nearest_store_km > R);
+      $("k-lfl-label").textContent = `Neighbour LFL within ${R} km`;
+      const li = mean(inside.map((s) => s.neighbour_lfl_pct)), lo = mean(outside.map((s) => s.neighbour_lfl_pct));
+      $("k-lfl").textContent = signed(li);
+      $("k-lfl-sub").textContent = nb.length ? `${inside.length} stores; ${signed(lo)} for ${outside.length} further away` : "No existing store nearby";
+      $("k-lfl-box").classList.toggle("attn", li != null && lo != null && li < lo - 2);
+      const del = mean(set.map((s) => s.delivery_share_pct));
+      $("k-del").textContent = pct(del, 1);
+      $("k-del-sub").textContent = netDelivery ? `network ${netDelivery.value}% in ${qName(netDelivery.quarter)}` : "";
+      $("synth").textContent = `${set.length} of ${stores.length} synthetic stores shown: one per public net store addition from Q2 FY25 to Q2 FY27. Ramp, distance and delivery figures are assumptions.`;
+      drawCurve(set, thr);
+      renderCohorts(set, thr);
+      renderSupport(set, thr);
+    }
+
+    function drawCurve(set, thr) {
+      const W = 560, H = 250, L = 40, B = 30, T = 10, Rr = 10, maxM = 18;
+      const x = (m) => L + ((m - 1) / (maxM - 1)) * (W - L - Rr), y = (v) => T + (1 - v / 110) * (H - T - B);
+      let g = "";
+      for (const v of [0, 25, 50, 75, 100]) g += `<line x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`;
+      for (const m of [1, 3, 6, 9, 12, 15, 18]) g += `<text x="${x(m)}" y="${H - 10}" text-anchor="middle">${m === 1 ? "Month 1" : m}</text>`;
+      g += `<line x1="${L}" x2="${W - Rr}" y1="${y(thr)}" y2="${y(thr)}" stroke="var(--warn)" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+      g += `<line x1="${x(6)}" x2="${x(6)}" y1="${T}" y2="${H - B}" stroke="var(--line-strong)" stroke-dasharray="2 3"/>`;
+      const colours = { 1: "var(--text)", 2: "var(--text-3)", 3: "var(--accent)" };
+      for (const tier of [1, 2, 3]) {
+        const ts = set.filter((s) => s.city_tier === tier), pts = [];
+        for (let m = 1; m <= maxM; m++) { const v = ts.filter((s) => s.r.length >= m).map((s) => s.r[m - 1]); if (v.length >= 3) pts.push([m, 100 * median(v)]); }
+        if (pts.length > 1) g += `<polyline fill="none" stroke="${colours[tier]}" stroke-width="2.25" stroke-linejoin="round" points="${pts.map(([m, v]) => `${x(m)},${y(v)}`).join(" ")}"/>`;
+      }
+      if (!set.length) g += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">No stores match these filters</text>`;
+      $("curve").innerHTML = g;
+    }
+
+    function renderCohorts(set, thr) {
+      const qs = [...new Set(stores.map((s) => s.open_quarter))];
+      const rows = qs.map((q) => {
+        const c = set.filter((s) => s.open_quarter === q);
+        if (!c.length) return "";
+        const six = c.filter((s) => s.months_open >= 6), ok = six.filter((s) => { const m = rampMonth(s, thr); return m && m <= 6; });
+        const share = six.length ? (100 * ok.length) / six.length : null, mm = c.map((s) => rampMonth(s, thr)).filter(Boolean);
+        return `<tr><td>${qName(q)}</td><td class="n">${c.length}</td><td class="n">${c.filter((s) => s.new_city).length}</td>
+          <td>${share == null ? '<span class="badge muted">Too early</span>' : `<span class="meter"><span style="width:${share}%"></span></span>${pct(share)}`}</td>
+          <td class="n">${mm.length ? median(mm) : "–"}</td></tr>`;
+      }).join("");
+      document.querySelector("#cohorts tbody").innerHTML = rows || '<tr><td colspan="5" class="empty">No stores match these filters. Pick "All" in a filter.</td></tr>';
+    }
+
+    function renderSupport(set, thr) {
+      const slow = set.filter((s) => s.months_open >= 6 && !rampMonth(s, thr)).map((s) => {
+        const now = s.r[s.r.length - 1];
+        return { ...s, now, gap: 30 * s.benchmark_ads_rs * Math.max(0, thr / 100 - now) };
+      }).sort((a, b) => b.gap - a.gap);
+      const total = slow.reduce((t, s) => t + s.gap, 0);
+      const ops = slow.filter((s) => s.ramp_shape === "Rising").length, site = slow.filter((s) => s.ramp_shape === "Flat").length;
+      $("support-sum").innerHTML = slow.length
+        ? `<b>${slow.length}</b> stores below the line, <b>${lakh(total)}</b> a month short of it. Model shape: <b>${ops}</b> rising (fix operations), <b>${site}</b> flat (review the site).`
+        : "No store open 6+ months is below the ramp line for these filters.";
+      $("support-rows").innerHTML = slow.slice(0, 8).map((s, i) => {
+        const step = nextStep(s.ramp_shape), cls = step === "Review the site" ? "warn" : step === "Fix operations" ? "info" : "muted";
+        return `<tr><td class="n">${i + 1}</td><td>${s.town}<br><small style="color:var(--text-2)">${s.store_id}</small></td><td>${qName(s.open_quarter)}</td><td class="n">${s.city_tier}</td><td class="n">${s.months_open}</td>
+          <td><span class="meter"><span style="width:${Math.min(100, 100 * s.now)}%"></span></span>${pct(100 * s.now)}</td><td class="n">${lakh(s.gap)}</td><td class="n">${s.delivery_min_first3} min</td>
+          <td>${s.ramp_shape ? `${s.ramp_shape} <small style="color:var(--text-2)">(${s.shape_recovery_pct}% recovered)</small>` : "–"}</td><td><span class="badge ${cls}">${step}</span></td></tr>`;
+      }).join("");
+    }
+
+    function drawNetwork() {
+      const rows = network.filter((r) => r.net_adds != null);
+      const W = 560, H = 220, L = 30, B = 34, T = 18, bw = (W - L - 10) / rows.length;
+      const max = Math.max(...rows.map((r) => r.net_adds)), y = (v) => T + (1 - v / max) * (H - T - B);
+      let g = "";
+      rows.forEach((r, i) => {
+        const x0 = L + i * bw + bw * 0.18, w = bw * 0.64;
+        g += `<rect x="${x0}" y="${y(r.net_adds)}" width="${w}" height="${H - B - y(r.net_adds)}" fill="var(--line-strong)" rx="3"/>`;
+        g += `<rect x="${x0 + w * 0.2}" y="${y(r.new_cities)}" width="${w * 0.6}" height="${H - B - y(r.new_cities)}" fill="var(--accent)" rx="2"/>`;
+        g += `<text x="${x0 + w / 2}" y="${y(r.net_adds) - 5}" text-anchor="middle">${r.net_adds}</text>`;
+        g += `<text x="${x0 + w / 2}" y="${H - 18}" text-anchor="middle">${r.quarter.slice(0, 2)}</text><text x="${x0 + w / 2}" y="${H - 5}" text-anchor="middle">${r.quarter.slice(2)}</text>`;
+      });
+      $("network").innerHTML = g;
+    }
+
+    // "Check the numbers" links are plain HTML in #verify; prefix them with the repo URL.
+    document.querySelectorAll("#verify a").forEach((a) => { a.href = REPO + a.getAttribute("href"); a.target = "_blank"; a.rel = "noopener"; a.textContent = a.getAttribute("href").slice(REPO.length); });
+
+    function howto() {
+      const order = ["fast", "late", "weak"], next = order.find((k) => !state.picked.has(k));
+      document.querySelectorAll(".pulse").forEach((e) => e.classList.remove("pulse"));
+      let c, t, el;
+      if (next) { c = `Tap "${LABELS[next][0]}" to see a first order from that store.`; el = $(`opt-${next}`); }
+      else { c = 'Flip the switch to the "Domino\'s team view" to see every new store.'; el = $("viewtoggle"); }
+      if (state.quarter === "all") { t = 'Change "Opening quarter" to see one cohort.'; if (state.view === "team") el = $("f-quarter"); }
+      else if (state.thr === 80) { t = 'Move the "Ramp line" slider: the share ramped and the support list recompute.'; if (state.view === "team") el = $("f-threshold"); }
+      else { t = 'Every number links to its SQL lines and CSV in "Check the numbers".'; if (state.view === "team") el = null; }
+      $("howto-c").textContent = c; $("howto-t").textContent = t;
+      if (el) el.classList.add("pulse");
+    }
+
+    function setView(v) {
+      state.view = v;
+      $("customer").hidden = v !== "customer"; $("team").hidden = v !== "team";
+      $("viewtoggle").setAttribute("aria-checked", String(v === "team"));
+      $("side-c").classList.toggle("on", v === "customer"); $("side-t").classList.toggle("on", v === "team");
+      if (v === "team") track("step_done", { step: "team_view" });
+      howto();
+    }
+
+    function render() { renderCustomer(); renderTeam(); howto(); }
+
+    document.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => {
+      state.pick = b.dataset.k; state.picked.add(b.dataset.k);
+      track("feature_used", { feature: "store_pick", store: b.dataset.k });
+      renderCustomer(); howto();
+    }));
+    $("viewtoggle").onclick = () => setView(state.view === "team" ? "customer" : "team");
+    $("side-c").onclick = () => setView("customer");
+    $("side-t").onclick = () => setView("team");
+    for (const [id, key, num] of [["f-quarter", "quarter"], ["f-city", "city"], ["f-tier", "tier"], ["f-threshold", "thr", 1], ["f-radius", "radius", 1]]) {
+      $(id).addEventListener("input", (e) => {
+        state[key] = num ? +e.target.value : e.target.value;
+        track("feature_used", { feature: `filter_${key}` });
+        renderTeam(); howto();
+      });
+    }
+    const theme = $("theme");
+    const setTheme = (t) => { document.documentElement.dataset.theme = t; theme.setAttribute("aria-checked", String(t === "dark")); localStorage.setItem("theme", t); };
+    theme.setAttribute("aria-checked", String(document.documentElement.dataset.theme === "dark"));
+    theme.onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+    function resetPage() {
+      Object.assign(state, { pick: "fast", picked: new Set(), quarter: "all", city: "all", tier: "all", thr: 80, radius: 3 });
+      $("f-quarter").value = "all"; $("f-city").value = "all"; $("f-tier").value = "all"; $("f-threshold").value = 80; $("f-radius").value = 3;
+      setView("customer"); render();
+    }
+
+    loadData().then((d) => {
+      stores = d.views.store_scorecard.map((s) => ({ ...s, r: s.ratios.split(",").map(Number) }));
+      network = d.views.network_by_quarter;
+      netDelivery = [...network].reverse().find((r) => r.delivery_mix_pct != null);
+      netDelivery = netDelivery && { quarter: netDelivery.quarter, value: netDelivery.delivery_mix_pct };
+      $("updated").textContent = d.fetched_at ? new Date(d.fetched_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "–";
+      const qs = [...new Set(stores.map((s) => s.open_quarter))];
+      $("f-quarter").innerHTML = `<option value="all">All quarters</option>` + qs.map((q) => `<option value="${q}">${qName(q)}</option>`).join("");
+      // Stage number: new-city stores open 6+ months that ramped by month 6, at the default 80% line.
+      const share = (nc) => { const six = stores.filter((s) => s.new_city === nc && s.months_open >= 6); return (100 * six.filter((s) => { const m = rampMonth(s, 80); return m && m <= 6; }).length) / six.length; };
+      $("stat-new").textContent = pct(share(1), 1);
+      $("stat-sub").textContent = `against ${pct(share(0), 1)} of existing-city stores. Synthetic stores shaped to JFL's public store counts.`;
+      drawNetwork();
+      render();
+      if (location.hash === "#team") setView("team");  // deep link to the team view
+    }).catch(() => { $("howto-c").textContent = "The data did not load. Reload the page to try again."; });
   </script>
   <script src="guide.js"></script>
   <script>
-    // Step-by-step guide ("Prototype page layout" item 8 in build_project.md): one step per tap of the main
-    // journey, then the view switch and "Check the numbers". See the top of guide.js for the step format.
+    // Step-by-step guide ("Prototype page layout" item 8 in build_project.md).
     Guide.init({
-      reset: () => {},
-      steps: [],
+      reset: resetPage,
+      steps: [
+        { el: "#opt-fast", text: 'Tap "Fast ramp"', why: "A new-city store that reached normal sales by month 3: first orders arrive on time.", done: () => state.picked.has("fast") },
+        { el: "#opt-late", text: 'Tap "Slow, late deliveries"', why: "A stretched store: first orders run late and fewer customers come back.", done: () => state.picked.has("late") },
+        { el: "#opt-weak", text: 'Tap "Slow, deliveries on time"', why: "Deliveries are fine but sales stay flat: more likely the site than the operation.", done: () => state.picked.has("weak") },
+        { el: "#viewtoggle", text: "Flip this switch to the Domino's team view", why: "The scorecard behind those three stores, for every opening since Q2 FY25.", done: () => state.view === "team" },
+        { el: "#f-quarter", text: 'Change "Opening quarter"', why: "Each quarter's openings are a cohort; compare how fast each one ramped.", done: () => state.quarter !== "all" },
+        { el: "#f-threshold", text: 'Move the "Ramp line" slider', why: "A stricter line moves more stores into the support list.", done: () => state.thr !== 80 },
+        { el: ".verify .ptitle", text: "Every number links to its SQL and CSV here", why: 'Tap "Guide me" any time to go again.', finish: true },
+      ],
     });
   </script>
 </body>

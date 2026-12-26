@@ -1,0 +1,50 @@
+quarter,quarter_end,metric,value,source,source_url,fetched_at
+Q1FY25,2024-06-30,cities,427,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q1FY25,2024-06-30,lfl_pct,3,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q1FY25,2024-06-30,mature_ads_rs,75036,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q1FY25,2024-06-30,stores,2029,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q2FY25,2024-09-30,cities,447,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q2FY25,2024-09-30,lfl_pct,2.8,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q2FY25,2024-09-30,mature_ads_rs,75376,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q2FY25,2024-09-30,stores,2079,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q3FY25,2024-12-31,cities,466,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q3FY25,2024-12-31,lfl_pct,12.5,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q3FY25,2024-12-31,mature_ads_rs,81465,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q3FY25,2024-12-31,stores,2139,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q4FY25,2025-03-31,cities,475,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q4FY25,2025-03-31,lfl_pct,12.1,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q4FY25,2025-03-31,mature_ads_rs,79904,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q4FY25,2025-03-31,stores,2179,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q1FY26,2025-06-30,cities,484,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q1FY26,2025-06-30,lfl_pct,11.6,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q1FY26,2025-06-30,mature_ads_rs,84024,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q1FY26,2025-06-30,new_cities,9,Q1 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1223foodfile-Q1FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q1FY26,2025-06-30,order_growth_pct,17.3,Q1 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1223foodfile-Q1FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q1FY26,2025-06-30,stores,2240,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q2FY26,2025-09-30,cities,500,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q2FY26,2025-09-30,lfl_pct,9.1,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q2FY26,2025-09-30,mature_ads_rs,82408,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q2FY26,2025-09-30,new_cities,16,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q2FY26,2025-09-30,order_growth_pct,14.8,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q2FY26,2025-09-30,stores,2321,Q2 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q3FY26,2025-12-31,cities,511,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q3FY26,2025-12-31,delivery_mix_pct,74.9,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q3FY26,2025-12-31,lfl_pct,5,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q3FY26,2025-12-31,mature_ads_rs,85506,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q3FY26,2025-12-31,new_cities,11,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q3FY26,2025-12-31,order_growth_pct,9.6,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q3FY26,2025-12-31,stores_added,75,Q3 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf,2026-12-26T17:08:24+00:00
+Q4FY26,2026-03-31,cities,521,Q4 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1344foodfile-earningspresentation_n.pdf,2026-12-26T17:08:24+00:00
+Q4FY26,2026-03-31,delivery_mix_pct,76.1,Q4 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1344foodfile-earningspresentation_n.pdf,2026-12-26T17:08:24+00:00
+Q4FY26,2026-03-31,lfl_pct,0.2,Q4 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1344foodfile-earningspresentation_n.pdf,2026-12-26T17:08:24+00:00
+Q4FY26,2026-03-31,mature_ads_rs,80069,Q4 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1344foodfile-earningspresentation_n.pdf,2026-12-26T17:08:24+00:00
+Q4FY26,2026-03-31,new_cities,10,Q4 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1344foodfile-earningspresentation_n.pdf,2026-12-26T17:08:24+00:00
+Q4FY26,2026-03-31,order_growth_pct,10.4,Q4 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1344foodfile-earningspresentation_n.pdf,2026-12-26T17:08:24+00:00
+Q4FY26,2026-03-31,stores_added,59,Q4 FY26 earnings presentation,https://www.jubilantfoodworks.com/Uploads/Files/1344foodfile-earningspresentation_n.pdf,2026-12-26T17:08:24+00:00
+Q1FY27,2026-06-30,cities,540,Q1 FY27 letter to shareholders,https://www.jubilantfoodworks.com/Uploads/Files/1396foodfile-q1fy27-letter-shareholders.pdf,2026-12-26T17:08:24+00:00
+Q1FY27,2026-06-30,delivery_mix_pct,76.1,Q1 FY27 letter to shareholders,https://www.jubilantfoodworks.com/Uploads/Files/1396foodfile-q1fy27-letter-shareholders.pdf,2026-12-26T17:08:24+00:00
+Q1FY27,2026-06-30,lfl_pct,2.5,Q1 FY27 letter to shareholders,https://www.jubilantfoodworks.com/Uploads/Files/1396foodfile-q1fy27-letter-shareholders.pdf,2026-12-26T17:08:24+00:00
+Q1FY27,2026-06-30,new_cities,19,Q1 FY27 letter to shareholders,https://www.jubilantfoodworks.com/Uploads/Files/1396foodfile-q1fy27-letter-shareholders.pdf,2026-12-26T17:08:24+00:00
+Q1FY27,2026-06-30,order_growth_pct,6.5,Q1 FY27 letter to shareholders,https://www.jubilantfoodworks.com/Uploads/Files/1396foodfile-q1fy27-letter-shareholders.pdf,2026-12-26T17:08:24+00:00
+Q1FY27,2026-06-30,stores,2513,"MRO outlet tracker (from Jubilant FoodWorks letter to shareholders, 6 Nov 2026)",https://marketresearchoutlook.com/india-restaurant-foodservice-tracker/,2026-12-26T17:08:24+00:00
+Q2FY27,2026-09-30,stores,2601,"MRO outlet tracker (from Jubilant FoodWorks letter to shareholders, 6 Nov 2026)",https://marketresearchoutlook.com/india-restaurant-foodservice-tracker/,2026-12-26T17:08:24+00:00

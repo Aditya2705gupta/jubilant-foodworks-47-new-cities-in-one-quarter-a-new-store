@@ -6,24 +6,121 @@
   <style>
     @page { margin: 18mm; }
     body { font: 11pt/1.5 Georgia, serif; color: #222; max-width: 680px; margin: 0 auto; }
-    h1 { font-size: 22pt; margin: 0 0 4px; }
+    h1 { font-size: 22pt; line-height: 1.2; margin: 0 0 4px; }
     h2 { font: 600 13pt Helvetica, Arial, sans-serif; margin: 24px 0 6px; }
     .sub, .note { font: 9pt Helvetica, Arial, sans-serif; color: #666; }
-    table { border-collapse: collapse; width: 100%; font: 9.5pt Helvetica, Arial, sans-serif; }
+    .box { border-left: 3px solid #006491; padding: 6px 12px; margin: 12px 0; font: 10pt Helvetica, Arial, sans-serif; }
+    table { border-collapse: collapse; width: 100%; font: 9.5pt Helvetica, Arial, sans-serif; margin: 8px 0; }
     th, td { border-bottom: 1px solid #ddd; padding: 5px 8px; text-align: left; }
-    img { max-width: 100%; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    img { max-width: 100%; margin: 6px 0; }
+    .page { break-before: page; }
+    ul, ol { padding-left: 20px; }
   </style>
 </head>
 <body>
-  <h1>47 new cities in one quarter: a new-store ramp scorecard for Domino's India</h1>
-  <p class="sub">An independent project on Jubilant Foodworks by Aditya Gupta, NSUT. Synthetic data.</p>
-  <h2>Problem</h2><p>REPLACE: problem and public evidence.</p>
-  <h2>The customer</h2><p>REPLACE: who feels it, where in their journey, real quotes.</p>
-  <h2>Product thinking</h2><p>REPLACE: why this first, success and guardrail metrics, smallest version, trade-off.</p>
-  <h2>Approach</h2><p>REPLACE: data, SQL, model, prototype.</p>
-  <h2>Findings</h2><p>REPLACE: numbers from the code, with a table or chart.</p>
-  <h2>Recommendation</h2><p>REPLACE: what to change, who owns it, expected impact, how to test it.</p>
-  <h2>How I used AI</h2><p>REPLACE: what Claude generated, what was checked by hand, one correction.</p>
-  <p class="note">Not affiliated with or endorsed by Jubilant Foodworks.</p>
+  <h1>47 new cities in one quarter: which new Domino's stores need help first?</h1>
+  <p class="sub">An independent project on Jubilant FoodWorks by Aditya Gupta, B.Tech, NSUT. Store-level data is synthetic,
+    shaped to public store counts. Findings are illustrative, not the company's real numbers.</p>
+
+  <div class="box">In this synthetic sample, <b>52.9%</b> of new-city stores reach normal sales by month six, against
+    <b>70.2%</b> of stores opened in cities Domino's already serves. The existing store within 3 km of a new opening grows
+    <b>+1.0%</b> LFL over the new store's first six months, against <b>+4.1%</b> further away.</div>
+
+  <h2>The question</h2>
+  <p>Domino's India added 88 stores in Q2 FY27 to reach 2,601 in 587 cities, and entered 47 new cities in that one quarter.
+    Management plans about 300 additions a year. In the same quarter LFL was 4.1% while order growth was 6.3%, so new stores
+    are carrying more of the growth than same-store demand
+    (<a href="https://nse-bse-announcements.s3.ap-south-1.amazonaws.com/jublfood/JUBLFOOD_06112026152646_LettertoShareholders.pdf">JFL letter, 6 Nov 2026</a>;
+    <a href="https://bytepost.co.in/how-dominos-india-makes-money/">BytePost, Dec 2026</a>).
+    Eight commissaries are built for 4,000+ stores, so supply is not the limit
+    (<a href="https://www.onehash.ai/teardowns/dominos-india-supply-chain-jubilant-foodworks">OneHash, Nov-Dec 2026</a>).</p>
+  <p>The question a network-planning analyst asks each quarter: <b>of the stores we opened, which reach normal sales by
+    month six, which take sales from a neighbour, and which slow stores should get help first?</b></p>
+
+  <h2>The customer</h2>
+  <p>Behind each new store is a small-town customer ordering Domino's for the first time. If the store is stretched, the
+    first order is late: "Order delayed by 1 hr. Pizza is cold" (<a href="https://www.zomato.com/review/bEKDnbb">Zomato, Bengaluru, Dec 2026</a>).
+    That customer may not order again, and the store never reaches the sales its site could support. The scorecard keeps
+    that link visible: in the sample, slow stores with late first deliveries are the ones that tend to recover once fixed.</p>
+
+  <h2>The data</h2>
+  <table>
+    <tr><th>Table</th><th>Source</th><th>What it holds</th></tr>
+    <tr><td>dominos_india_kpis</td><td>Live: JFL earnings decks and letters, MRO outlet tracker</td><td>Stores, cities, new cities, LFL, order growth, delivery mix, mature-store ADS, Q1 FY25 to Q2 FY27</td></tr>
+    <tr><td>reported_kpis</td><td>Typed in from the JFL letter of 6 Nov 2026</td><td>Q2 FY27 figures the scraper cannot fetch (robots.txt blocks the PDF host)</td></tr>
+    <tr><td>stores, store_months</td><td>Synthetic</td><td>572 new stores, one per public net addition from Q2 FY25 to Q2 FY27; 7,399 store-months of sales</td></tr>
+    <tr><td>store_segments</td><td>Model output</td><td>Ramp shape for each store that missed the month-six line</td></tr>
+  </table>
+  <p>The public counts set the size of each cohort: openings per quarter are the change in Domino's India stores, and
+    new-city stores per quarter are the change in cities served (47 in Q2 FY27). The tier benchmark is the latest public
+    mature-store ADS, Rs 80,069 a day (Q4 FY26), times 1.0, 0.85 and 0.7 for tier 1, 2 and 3. Ramp shapes, distances,
+    delivery times and neighbour LFL are assumptions.</p>
+
+  <h2 class="page">Method</h2>
+  <ol>
+    <li><b>Scraper</b> (<code>scraper/scrape.py</code>): reads the PDFs' text with a small stdlib reader and the MRO table with
+      BeautifulSoup, through a polite client that checks robots.txt. Every row carries <code>fetched_at</code>.</li>
+    <li><b>SQL on Neon Postgres</b> (<code>sql/queries.sql</code>, 10 named queries): LAG for net adds and new cities, a running
+      total of openings, <code>MIN ... FILTER</code> for the month a store ramps, <code>percentile_cont</code> for medians,
+      RANK for the support list.</li>
+    <li><b>Ramp rule</b>: a store has ramped in the first month its ADS reaches 80% of its tier benchmark. Month-six shares
+      count only stores open six months or more.</li>
+    <li><b>Model</b> (<code>model/segments.py</code>): KMeans with two clusters on the stores that missed the line at month six,
+      using the month 5-6 sales level, the rise since months 2-3, and first-quarter delivery time. Fit on cohorts Q2 FY25 to
+      Q1 FY26 (84 slow stores), tested on Q2 FY26 (27 slow stores).</li>
+  </ol>
+
+  <h2>Findings</h2>
+  <p><b>1. New-city stores ramp later.</b> 54 of 102 new-city stores open six months or more ramped by month six (52.9%),
+    against 240 of 342 existing-city stores (70.2%). Median months to ramp: 5 against 4.</p>
+  <img src="ramp_curve.png" alt="Median ramp curve by city tier: tier 3 crosses the 80% line about a month later">
+  <p><b>2. Openings close to an existing store weaken it.</b> Neighbour LFL is +1.0% for the 133 new stores within 3 km and
+    +4.1% for the 209 further away; 58 of the 133 neighbours shrank.</p>
+  <img src="neighbour_lfl.png" alt="Neighbour LFL by distance band: negative under 2 km, about +4% beyond 3 km">
+  <p><b>3. 75 stores are below the line after six months or more</b>, together Rs 260.0 lakh a month short of it. The top 10
+    account for Rs 58.6 lakh.</p>
+  <p><b>4. Delivery share is higher in small towns.</b> Tier 3 stores run about 80% delivery against the 75.8% network mix,
+    tier 1 about 74%. (Synthetic: set by assumption, shown to check the pipeline.)</p>
+
+  <h2 class="page">Can the model tell recoveries from site mistakes?</h2>
+  <table>
+    <tr><th>Ramp shape</th><th class="n">Slow stores (train)</th><th class="n">Ramped by month 12</th><th>Typical first-quarter delivery</th></tr>
+    <tr><td>Rising</td><td class="n">52</td><td class="n">88%</td><td>41 min</td></tr>
+    <tr><td>Flat</td><td class="n">32</td><td class="n">6%</td><td>31 min</td></tr>
+  </table>
+  <p>On the 27 slow stores of the Q2 FY26 test cohort (9 of which ramped by month 12), the cluster rule and a one-line rule
+    ("month 5-6 sales at 65% or more will recover") were both right on 74.1%. The model does not predict better. Its value is
+    the reason: rising stores were late on deliveries, so the fix is operational; flat stores delivered on time and still did
+    not sell, which points at the site. I checked 10 slow stores by hand against their monthly curves; all 10 labels matched
+    what the curve showed, though one "Rising" store was still under the line at month 11.</p>
+
+  <h2>Recommendation</h2>
+  <ol>
+    <li><b>Review every opening cohort at month three and month six against its tier curve</b> (network planning). Of the 47
+      Q2 FY27 new-city stores, the sample's new-city rate suggests about 22 will miss the line at month six. Test: run the
+      scorecard in shadow mode on two cohorts and compare its flags with the stores the regional teams would have picked.</li>
+    <li><b>Send "Rising" slow stores to operations first</b> (operations: staffing and riders). Their late deliveries are the
+      fixable part. Test: give half of them extra rider and shift cover for 8 weeks and compare month-12 ramp with the other half.</li>
+    <li><b>Hold back on sites within 2 km of an existing store unless that store is over capacity</b> (business development).
+      Track the neighbour's LFL for six months after every opening as a guardrail.</li>
+  </ol>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>Store-level sales are synthetic. Ramp speeds, the tier factors, distances and the neighbour effect are my assumptions,
+      so the findings show what the scorecard would surface, not what is true at Domino's.</li>
+    <li>Net additions stand in for openings; closures and relocations are not public.</li>
+    <li>One store per new city is an assumption; some new cities may open with two.</li>
+    <li>The model test set is 27 stores, too small to call a 74% tie meaningful either way.</li>
+    <li>No capex or store P&amp;L is public, so payback is left out; the sales gap is the business measure.</li>
+  </ul>
+
+  <h2>How I used AI</h2>
+  <p>Claude wrote most of the code (generator, SQL, model, prototype) from my plan. I checked the public counts against the
+    scraped CSV, read the SQL results line by line, and checked 10 model labels by hand. One correction: the first generator
+    put Q4 openings a year late (a fiscal-year date bug), which made 59 stores vanish from the scorecard; a test now pins the
+    quarter-to-month mapping.</p>
+  <p class="note">Not affiliated with or endorsed by Jubilant FoodWorks.</p>
 </body>
 </html>

@@ -1,0 +1,28 @@
+{
+  "train_slow_stores": 84,
+  "test_cohort": "Q2FY26",
+  "test_slow_stores": 27,
+  "test_recovered": 9,
+  "baseline_accuracy_pct": 74.1,
+  "model_accuracy_pct": 74.1,
+  "recovery_pct_by_shape": {
+    "Flat": 6,
+    "Rising": 88
+  },
+  "train_by_shape": {
+    "Rising": 52,
+    "Flat": 32
+  },
+  "centres": {
+    "Flat": {
+      "level_m6": 0.534,
+      "rise": 0.126,
+      "delivery_min_first3": 31.125
+    },
+    "Rising": {
+      "level_m6": 0.633,
+      "rise": 0.203,
+      "delivery_min_first3": 40.769
+    }
+  }
+}

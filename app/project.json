@@ -1,0 +1,37 @@
+{
+  "track": "data",
+  "teardown": "phone",
+  "dataSource": {
+    "kind": "live",
+    "urls": [
+      "https://www.jubilantfoodworks.com/investors-financial-information",
+      "https://www.jubilantfoodworks.com/Uploads/Files/1223foodfile-Q1FY26_EarningsPresentation.pdf",
+      "https://www.jubilantfoodworks.com/Uploads/Files/1264foodfile-Q2FY26_EarningsPresentation.pdf",
+      "https://www.jubilantfoodworks.com/Uploads/Files/1301foodfile-Q3FY26_EarningsPresentation.pdf",
+      "https://www.jubilantfoodworks.com/Uploads/Files/1344foodfile-earningspresentation_n.pdf",
+      "https://www.jubilantfoodworks.com/Uploads/Files/1396foodfile-q1fy27-letter-shareholders.pdf",
+      "https://marketresearchoutlook.com/india-restaurant-foodservice-tracker/"
+    ],
+    "why": "Domino's India stores, cities, new cities, LFL, mature-store ADS, order growth and delivery mix per quarter (Q1 FY25 to Q2 FY27) from JFL's public earnings decks and letters, plus India store counts by QSR chain for Jun and Sep 2026. Store-level sales are synthetic, shaped to these counts."
+  },
+  "title": "Spot the slow new Domino's stores by month six, not a year later",
+  "summary": "Domino's India entered 47 new cities in Q2 FY27 alone, and store additions now carry more growth than same-store sales. I built a ramp scorecard on synthetic store cohorts shaped to JFL's public store counts: in this sample 52.9% of new-city stores reach normal sales by month six against 70.2% in existing cities, and the existing store within 3 km of a new opening grows +1.0% LFL against +4.1% further away.",
+  "pitch": "Domino's entered 47 new cities in one quarter. I built a scorecard that shows which new stores reach normal sales by month six, which hurt a neighbour, and which slow stores to help first.",
+  "headlineMetric": "Ramped by month six: 52.9% of new-city stores vs 70.2% in existing cities (synthetic)",
+  "skills": [
+    "SQL",
+    "Python",
+    "Tableau",
+    "ML (KMeans clustering)",
+    "Web scraping",
+    "Business analysis",
+    "Customer empathy",
+    "Product thinking"
+  ],
+  "intro": {
+    "problem": "Domino's India opens about a store a day, and a slow new store hides inside network LFL until quarters later.",
+    "evidence": "88 stores and 47 new cities in Q2 FY27, while LFL was 4.1% and order growth 6.3% (JFL letter, 6 Nov 2026).",
+    "solution": "A scorecard by opening quarter and city tier: months to ramp, neighbour-store LFL, and a support-first list of slow stores, on synthetic stores shaped to public counts.",
+    "tryFirst": "Tap the three stores beside the phone, then flip the switch to the Domino's team view and move the ramp line."
+  }
+}
