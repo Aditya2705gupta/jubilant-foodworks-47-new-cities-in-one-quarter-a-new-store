@@ -3,7 +3,7 @@
 An independent project on **Jubilant Foodworks**, built with public information by Aditya Gupta, B.Tech, NSUT.
 It is not affiliated with or endorsed by Jubilant Foodworks.
 
-**Live prototype:** {{LIVE_URL}}  ·  **Report:** [report/report.pdf](report/report.pdf)
+**Live prototype:** https://jubilant-foodworks-47-new-cities-in.vercel.app  ·  **Report:** [report/report.pdf](report/report.pdf)
 
 > Store-level data is synthetic, generated to match public store counts. Findings are illustrative, not the company's real numbers. The quarterly network figures are real and scraped live.
 
